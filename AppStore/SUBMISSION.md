@@ -1,17 +1,17 @@
 # Kanal 1.0 · 13. desember 2026
 
-[App Store Connect](https://appstoreconnect.apple.com/apps/6804264400/distribution) · bygg 202612132127 · iOS og tvOS. Ingen versjon er sendt til App Review.
+[App Store Connect](https://appstoreconnect.apple.com/apps/6804264400/distribution) · bygg 202612132127 · iOS og tvOS. Begge byggene er VALID og valgt i versjonsutkastene. Ingen versjon er sendt til App Review.
 
 ## Utkast hos Apple
 
 - Norsk og engelsk er registrert for begge plattformer med tekst, søkeord, support, markedsføring og personvern. Kategoriene er Entertainment og Utilities. Instruksjonene i metadata.md ligger i begge review-utkastene.
 - Apple rapporterte COMPLETE for 36 skjermbilder, seks per språk og enhet. Se contact.jpg og manifest.txt. De seks kjøpsbildene i review/ bruker simulerte priser og er reservebilder. Opptakene er gjort med tidligere Debug-bygg. Sammenlign med TestFlight før innsending.
-- Pluss måned, år og livstid står som READY_TO_SUBMIT. Årsabonnementet har én ukes introduksjonstilbud. Kontroller at alle tre er med ved første innsending. [Apples veiledning](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-in-app-purchase/).
+- Pluss måned, år og livstid står som READY_TO_SUBMIT. Årsabonnementet har én ukes introduksjonstilbud. Legg abonnementsgruppen, begge abonnementene og livstidskjøpet i samme utkast som den første appversjonen. Begge abonnementsbildene hos Apple har status COMPLETE. [Apples veiledning](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-in-app-purchase/).
 
 ## Før innsending
 
-1. Legg inn telefon og e-post for App Review på begge plattformer. Avklar en fungerende privat kontaktadresse for support, personvern og rettigheter. Domenet kanalplayer.com mangler DNS. GitHub-rapporter er offentlige.
-2. Bekreft aldersskjema, personvernerklæring, innholdsrettigheter, tilgjengelighet, pris og avtaler. Sjekk [Apples retningslinjer om innhold](https://developer.apple.com/app-store/review/guidelines/#intellectual-property). Ikke bekreft rettigheter uten dokumentasjon.
+1. Kontaktfeltene for App Review er fylt ut fra utviklerkontoen. Avklar en fungerende privat kontaktadresse for support, personvern og rettigheter. Domenet kanalplayer.com mangler DNS. GitHub-rapporter er offentlige.
+2. Fyll ut aldersskjemaet, bekreft innholdsrettigheter og fullfør App Privacy. Velg land for lansering og kontroller avtaler. Gratis nedlasting er satt i 175 prisområder. Apple TV har fått personverntekst på begge språk. Sjekk [Apples retningslinjer om innhold](https://developer.apple.com/app-store/review/guidelines/#intellectual-property). Ikke bekreft rettigheter uten dokumentasjon.
 3. Installer TestFlight på fysiske enheter. Test nytt kjøp, avbrudd, prøveperiode, gjenoppretting, utløp og refusjon med testkonto. Kontroller at vannmerke og påminnelser følger kjøpsstatus. Test AirPlay, paring, synkronisering, barneprofil og avspilling etter bakgrunn.
 4. Sjekk prisvisning og eksterne lenker fra de ferdige byggene. Gjennomgå utgivelsesvalget i Connect. Begge versjonene var satt til automatisk lansering etter godkjenning.
 
