@@ -1,6 +1,6 @@
 # App Store metadata — Kanal 1.0
 
-Draft, 2026-11-24. Nothing here has been entered in App Store Connect yet.
+Draft, 2026-12-13. Both version localizations are empty except for en-US locale. Domain verification pending.
 Lengths are checked by `AppStore/check-lengths.py`. The same copy serves the
 iOS and tvOS versions (App Store Connect holds a separate text per platform).
 
@@ -22,11 +22,9 @@ and 5.2.3).
 | Primary category | Entertainment |
 | Secondary category | Utilities |
 | Privacy Policy URL | https://kanalplayer.com/privacy |
-| Content rights | Does not contain, show or access third-party content it owns or licenses — answer **No** to "contains third-party content", and explain in Review notes |
+| Content rights | Pending owner confirmation. Review access to third-party media, artwork and metadata before answering. |
 
-The app record is currently named just "Kanal". Change it to the name above
-when entering the metadata — the README has always called the App Store name
-"Kanal: IPTV Player", and the plain word is unlikely to be free.
+Existing name "Kanal" retained in Connect. Longer names above are proposals only.
 
 ## Per version (iOS and tvOS)
 
@@ -187,7 +185,7 @@ with the app; otherwise App Review cannot buy them and the paywall shows no
 prices.
 
 Each subscription also needs its own review screenshot (the paywall, on
-iPhone) — take it from `AppStore/screenshots/`.
+iPhone) — take it from `AppStore/review/`.
 
 ---
 
@@ -199,18 +197,18 @@ iPhone) — take it from `AppStore/screenshots/`.
 | Contact | Magnus Bomann, phone and e-mail as on the developer account |
 | Attachment | Optional: a 30-second screen recording of the steps below |
 
-### Notes (paste as-is; under 4000 characters)
+### Notes (verify hosted demo first; under 4000 characters)
 
 ```
 Kanal is a media player for IPTV services the user already subscribes to. It ships with no channels, films or other content, contains no links to any provider, and does not suggest where to obtain playlists. On first launch it asks for one link — the user's own M3U playlist or Xtream login.
 
-To review the app, please use this test playlist. Every stream in it is either a public test stream (Apple's own BipBop sample, Akamai's and Mux's test streams) or a Blender Studio open movie released under Creative Commons, hosted by the Blender Foundation or the Internet Archive:
+The following demo uses original mountain illustrations and a silent test clip with a static picture. The live entries use a prerecorded HLS sample.
 
 https://kanalplayer.com/demo.m3u
 
-1. Launch Kanal, step through the short introduction, paste the address above into the single field and tap Connect.
-2. Live TV: open the Live tab and play "Apple BipBop" or "Akamai Live Test".
-3. Films and series: open Films and play "Tears of Steel" (Apple's player) or "Sintel" (Matroska, played by the bundled VLC engine — the controls are the same). Series holds "Caminandes", three episodes.
+1. Launch Kanal, step through the introduction, paste the address above and tap Connect.
+2. Live TV: open the Live tab and play Fjordlys TV.
+3. Films and series: open Films and play Lys over tindane. Open Spor i havet under Series to see three sample episodes.
 4. Profiles: Settings › Manage profiles › Add profile, and turn on "Profile for a child". Choose a four-digit code when asked. Switch to the child profile: it shows nothing until a grown-up allows a channel, an age limit or a title.
 5. Kanal Pluss: in the free tier a small "KANAL FREE" mark sits over the video; tapping it, or Settings › Get Kanal Pluss, opens the purchase screen with the monthly, yearly (one-week free trial) and lifetime options. "Restore purchase" is on the same screen. All features remain usable without purchase; Pluss removes the watermark and the reminder shown after watching.
 6. Apple TV: the same playlist can be entered with the remote, or sent from an iPhone via Settings › Send to Apple TV (scan the code the TV shows). Both devices must be on the same network.
