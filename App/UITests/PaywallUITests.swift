@@ -35,7 +35,7 @@ final class PaywallUITests: XCTestCase {
         XCTAssertTrue(billing.label.contains("per month"))
 
         let lifetime = app.buttons["pro.plan.lifetime"]
-        if !lifetime.isHittable { app.swipeUp() }
+        app.swipeUp()
         lifetime.tap()
         XCTAssertTrue(lifetime.isSelected)
         XCTAssertTrue(billing.label.contains("599,00"))

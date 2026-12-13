@@ -80,10 +80,6 @@
 		<key>NSAllowsArbitraryLoads</key>
 		<true/>
 	</dict>
-	<!-- Supplied by Config/Secrets.xcconfig; empty is fine and simply keeps
-	     Kanal's search local-only. -->
-	<key>TMDBAPIKey</key>
-	<string>$(TMDB_API_KEY)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>UIApplicationSceneManifest</key>

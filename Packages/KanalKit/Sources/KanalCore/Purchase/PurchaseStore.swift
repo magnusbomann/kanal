@@ -52,7 +52,8 @@ public final class PurchaseStore {
         updates = Task { [weak self] in
             for await update in Transaction.updates {
                 guard let self else { return }
-                if case .verified(let transaction) = update {
+                if case .verified(let transaction) = update,
+                   KanalProduct(rawValue: transaction.productID) != nil {
                     await transaction.finish()
                 }
                 await self.refreshEntitlement()
@@ -71,7 +72,11 @@ public final class PurchaseStore {
 
     // MARK: Entitlement
 
+    @ObservationIgnored private var receiptRevision = 0
+
     public func refreshEntitlement() async {
+        receiptRevision += 1
+        let revision = receiptRevision
         if let forced = Self.debugOverride {
             isPro = forced
             return
@@ -89,6 +94,8 @@ public final class PurchaseStore {
             entitled = true
             break
         }
+        // A newer receipt read may have started while StoreKit suspended us.
+        guard revision == receiptRevision else { return }
         isPro = entitled
         if entitled { isPending = false }
     }

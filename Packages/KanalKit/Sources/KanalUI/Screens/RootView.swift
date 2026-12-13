@@ -28,6 +28,11 @@ public struct RootView: View {
     @State private var isUnlockingRepair = false
     @State private var repairUnlocked = false
 
+    @State private var startedPurchases = false
+    #if DEBUG
+    @State private var handledLaunch = false
+    #endif
+
     public init() {}
 
     public var body: some View {
@@ -38,7 +43,15 @@ public struct RootView: View {
         // anything after that never runs. The container's identity is stable,
         // and the task with it.
         ZStack {
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-kanal-test-intro") {
+                NavigationStack { OnboardingView() }
+            } else {
+                content
+            }
+            #else
             content
+            #endif
         }
             .tint(KanalColor.accentSolid)
             // Wired once, so every screen that plays a film gets its other
@@ -75,6 +88,9 @@ public struct RootView: View {
                 navigator.resetContentNavigation()
             }
             .task {
+                // Returning from a full-screen player must not reload stale counters.
+                guard !startedPurchases else { return }
+                startedPurchases = true
                 #if DEBUG
                 if LaunchOptions.opensPaywall {
                     purchases.seedSampleOffers()
@@ -117,10 +133,14 @@ public struct RootView: View {
                     return
                 }
                 guard phase == .active, model.phase != .starting else { return }
+                Task { await purchases.refreshEntitlement() }
                 Task { await model.syncNow() }
             }
             .task {
                 #if DEBUG
+                guard !handledLaunch else { return }
+                handledLaunch = true
+                if ProcessInfo.processInfo.arguments.contains("-kanal-test-intro") { return }
                 if let panel = LaunchOptions.seededXtream {
                     try? await model.add(PlaylistSource(
                         kind: .xtream, name: "Test", portalURL: panel.portal,

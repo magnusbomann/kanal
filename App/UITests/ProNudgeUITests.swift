@@ -13,11 +13,11 @@ final class ProNudgeUITests: XCTestCase {
         continueAfterFailure = false
     }
 
-    private func launch(resettingNudge: Bool) -> XCUIApplication {
+    private func launch(resettingNudge: Bool, failure: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = [
-            "-kanal-source", ProcessInfo.processInfo.environment["KANAL_TEST_PLAYLIST"]
-                ?? "http://127.0.0.1:8733/films3.m3u",
+            "-kanal-source", ProcessInfo.processInfo.environment[failure ? "KANAL_FAILURE_PLAYLIST" : "KANAL_TEST_PLAYLIST"]
+                ?? (failure ? "http://127.0.0.1:8733/failure.m3u" : "http://127.0.0.1:8733/films3.m3u"),
             "-kanal-play-channel", "0",
             "-AppleLanguages", "(en)",
         ]
@@ -30,7 +30,7 @@ final class ProNudgeUITests: XCTestCase {
     /// works; the fourth is the first time it is allowed to ask for anything.
     func testTheOfferArrivesAfterTheAppHasProvedItself() {
         var app = launch(resettingNudge: true)
-        let paywall = app.otherElements["pro.screen"]
+        var paywall = app.buttons["pro.close"]
 
         for round in 1...4 {
             let close = app.buttons["player.close"]
@@ -48,7 +48,7 @@ final class ProNudgeUITests: XCTestCase {
             // The controls have hidden themselves by then. A tap on the
             // picture brings them back, as it does for a person.
             if !close.exists {
-                app.windows.firstMatch.tap()
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.45)).tap()
                 XCTAssertTrue(close.waitForExistence(timeout: 5), "the controls did not come back")
             }
             close.tap()
@@ -60,6 +60,7 @@ final class ProNudgeUITests: XCTestCase {
                 )
                 app.terminate()
                 app = launch(resettingNudge: false)
+                paywall = app.buttons["pro.close"]
             }
         }
 
@@ -72,7 +73,7 @@ final class ProNudgeUITests: XCTestCase {
     /// A visible capsule is the button. Tapping beside its text must still
     /// stop playback and remove the full-screen player.
     func testFailureCloseButtonUsesItsWholeVisibleArea() {
-        let app = launch(resettingNudge: false)
+        let app = launch(resettingNudge: false, failure: true)
         let close = app.buttons["player.failure.close"]
         XCTAssertTrue(close.waitForExistence(timeout: 90))
 
