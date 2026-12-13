@@ -1,0 +1,27 @@
+#EXTM3U
+#EXTINF:-1 tvg-logo="https://kanal-site.vercel.app/review/0.png" group-title="Live",Fjordlys TV
+https://kanal-site.vercel.app/review/0.m3u8
+#EXTINF:-1 tvg-logo="https://kanal-site.vercel.app/review/1.png" group-title="Live",Varde TV
+https://kanal-site.vercel.app/review/1.m3u8
+#EXTINF:-1 tvg-logo="https://kanal-site.vercel.app/review/2.png" group-title="Live",Kystbris TV
+https://kanal-site.vercel.app/review/2.m3u8
+#EXTINF:-1 tvg-logo="https://kanal-site.vercel.app/review/3.png" group-title="Live",Vidda TV
+https://kanal-site.vercel.app/review/3.m3u8
+#EXTINF:-1 tvg-logo="https://kanal-site.vercel.app/review/4.png" group-title="Films",Solrand
+https://kanal-site.vercel.app/review/4.mp4
+#EXTINF:-1 tvg-logo="https://kanal-site.vercel.app/review/5.png" group-title="Films",Havdis
+https://kanal-site.vercel.app/review/5.mp4
+#EXTINF:-1 tvg-logo="https://kanal-site.vercel.app/review/6.png" group-title="Films",Lys over tindane
+https://kanal-site.vercel.app/review/6.mp4
+#EXTINF:-1 tvg-logo="https://kanal-site.vercel.app/review/7.png" group-title="Films",Vintersundet
+https://kanal-site.vercel.app/review/7.mp4
+#EXTINF:-1 tvg-logo="https://kanal-site.vercel.app/review/8.png" group-title="Films",Morgenbreen
+https://kanal-site.vercel.app/review/8.mp4
+#EXTINF:-1 tvg-logo="https://kanal-site.vercel.app/review/9.png" group-title="Films",Isrosefall
+https://kanal-site.vercel.app/review/9.mp4
+#EXTINF:-1 tvg-logo="https://kanal-site.vercel.app/review/10.png" group-title="Series",Spor i havet S01E01
+https://kanal-site.vercel.app/review/10.mp4
+#EXTINF:-1 tvg-logo="https://kanal-site.vercel.app/review/11.png" group-title="Series",Spor i havet S01E02
+https://kanal-site.vercel.app/review/11.mp4
+#EXTINF:-1 tvg-logo="https://kanal-site.vercel.app/review/12.png" group-title="Series",Spor i havet S01E03
+https://kanal-site.vercel.app/review/12.mp4

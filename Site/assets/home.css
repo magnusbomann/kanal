@@ -514,6 +514,8 @@ html.home {
 
 /* ============================================================== playback */
 
+#playback { overflow-x: clip; }
+
 .engines {
   position: relative;
   aspect-ratio: 5 / 4;

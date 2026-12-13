@@ -1,6 +1,6 @@
 # App Store metadata — Kanal 1.0
 
-Draft, 2026-12-13. Both version localizations are empty except for en-US locale. Domain verification pending.
+Draft, 2026-12-13. English and Norwegian version text saved for iOS and tvOS. Live links were checked on kanal-site.vercel.app.
 Lengths are checked by `AppStore/check-lengths.py`. The same copy serves the
 iOS and tvOS versions (App Store Connect holds a separate text per platform).
 
@@ -21,7 +21,7 @@ and 5.2.3).
 | Subtitle (no) | TV-tjenesten din, gjort enkel |
 | Primary category | Entertainment |
 | Secondary category | Utilities |
-| Privacy Policy URL | https://kanalplayer.com/privacy |
+| Privacy Policy URL | https://kanal-site.vercel.app/privacy |
 | Content rights | Pending owner confirmation. Review access to third-party media, artwork and metadata before answering. |
 
 Existing name "Kanal" retained in Connect. Longer names above are proposals only.
@@ -30,8 +30,8 @@ Existing name "Kanal" retained in Connect. Longer names above are proposals only
 
 | Field | Value |
 | --- | --- |
-| Support URL | https://kanalplayer.com/support |
-| Marketing URL | https://kanalplayer.com |
+| Support URL | https://kanal-site.vercel.app/support |
+| Marketing URL | https://kanal-site.vercel.app |
 | Copyright | 2026 Magnus Bomann |
 | Version | 1.0 |
 
@@ -78,7 +78,7 @@ IMPORTANT
 Kanal is a player only. It includes no channels, films or other content, and is not affiliated with any provider. You need your own subscription or playlist, and the right to watch what you add.
 
 Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Privacy: https://kanalplayer.com/privacy
+Privacy: https://kanal-site.vercel.app/privacy
 ```
 
 ### Keywords
@@ -132,7 +132,7 @@ VIKTIG
 Kanal er bare en spiller. Appen inneholder ingen kanaler, filmer eller annet innhold, og har ingen tilknytning til noen leverandør. Du trenger ditt eget abonnement eller din egen spilleliste, og rett til å se det du legger inn.
 
 Bruksvilkår: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Personvern: https://kanalplayer.com/privacy
+Personvern: https://kanal-site.vercel.app/privacy
 ```
 
 ### Keywords
@@ -145,30 +145,11 @@ iptv,m3u,m3u8,xtream,epg,tv-guide,direkte-tv,spilleliste,spiller,barnesikring,pr
 
 ## Age rating questionnaire
 
-Answer honestly for what the app can show, not what it ships with. Kanal
-plays whatever the user's own source contains and cannot know what that is,
-so App Review rates IPTV players as if the content were unrestricted.
-Recommended answers:
+Complete the age rating questionnaire in Connect. Review the content a viewer can access through imported services, parental controls and any restrictions on child profiles. No rating was submitted.
 
-- Every content category (violence, sexual content, profanity, horror, etc.):
-  **None** — the app itself contains none of it.
-- **Unrestricted web access: No.** There is no browser.
-- **User-generated content: No.**
-- **Parental controls: Yes** (child profiles behind a code).
-- **Age assurance / messaging / gambling / contests: No.**
+## App Privacy
 
-Expect App Review to raise the rating to 17+/18+ regardless, as it has done
-for comparable players. Accept that rather than argue: it limits nothing for
-the households Kanal is built for, and fighting it delays the release.
-
-## App Privacy ("nutrition label")
-
-**Data Not Collected.** Kanal runs no server and has no analytics or ads.
-What leaves the device is either the user's own traffic to their own
-provider, Apple's private iCloud (not accessible to the developer), or a bare
-film title sent to Wikidata/TMDB with no identifier — none of which is
-"collected" in Apple's definition. Matches `privacy.txt` in the app and
-`Site/privacy.html`.
+Confirm the declaration in Connect for the release build. Review playlist and guide requests, iCloud, artwork requests, metadata searches via Wikidata and the data practices of included libraries against the privacy policy. No privacy declaration was submitted.
 
 ## Export compliance
 
@@ -197,14 +178,14 @@ iPhone) — take it from `AppStore/review/`.
 | Contact | Magnus Bomann, phone and e-mail as on the developer account |
 | Attachment | Optional: a 30-second screen recording of the steps below |
 
-### Notes (verify hosted demo first; under 4000 characters)
+### Notes saved for both platforms
 
 ```
 Kanal is a media player for IPTV services the user already subscribes to. It ships with no channels, films or other content, contains no links to any provider, and does not suggest where to obtain playlists. On first launch it asks for one link — the user's own M3U playlist or Xtream login.
 
 The following demo uses original mountain illustrations and a silent test clip with a static picture. The live entries use a prerecorded HLS sample.
 
-https://kanalplayer.com/demo.m3u
+https://kanal-site.vercel.app/review/demo.m3u
 
 1. Launch Kanal, step through the introduction, paste the address above and tap Connect.
 2. Live TV: open the Live tab and play Fjordlys TV.
@@ -215,7 +196,7 @@ https://kanalplayer.com/demo.m3u
 
 The app uses the bundled VLC (LGPLv2.1, listed under Settings › Licences) only to decode Matroska/AVI files that AVFoundation cannot open. No code is downloaded or executed at runtime.
 
-Kanal has no server and collects no data; the privacy policy is at https://kanalplayer.com/privacy.
+Kanal has no server and collects no data; the privacy policy is at https://kanal-site.vercel.app/privacy.
 ```
 
 Before submitting, walk steps 1–6 yourself on the TestFlight build with

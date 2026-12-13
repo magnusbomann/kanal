@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kanalplayer.com/sitemap.xml
+Sitemap: https://kanal-site.vercel.app/sitemap.xml
