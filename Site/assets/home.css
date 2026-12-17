@@ -1,9 +1,9 @@
 /* Kanal — the front page only. Loaded after styles.css, which the legal pages
    still use on their own.
 
-   The page is a bright room with a television in it. Everything that moves is
+   Everything that moves is
    driven by two numbers home.js writes while you scroll:
-     --p   0→1 across the pinned living-room scene
+     --p   0→1 across the pinned product tour
      --v   0→1 as an element crosses the viewport (--in: its first half)
    All the maths is here in calc(); the script holds no layout knowledge.
 
@@ -116,139 +116,109 @@ html.home {
   z-index: 1;
 }
 
-/* ============================================================ living room */
-
-.stage { padding-block: 0; --p: 0; }
+/* Product tour */
+.stage {
+  --p: 0;
+  --push: clamp(0, (var(--p) - .025) / .26, 1);
+  --rest: calc(1 - var(--push));
+  --details: clamp(0, (var(--p) - .43) / .07, 1);
+  --player: clamp(0, (var(--p) - .63) / .07, 1);
+  --pocket: clamp(0, (var(--p) - .81) / .13, 1);
+  --intro: min(43vw, 41rem, 78svh);
+  --close: min(88vw, 69rem, (100svh - 15rem) * 1.65);
+  --offset: min(22vw, 20rem);
+  --drop: -3svh;
+  padding: 0;
+}
 .pin {
   position: relative;
   overflow: clip;
-  padding-block: clamp(2.5rem, 6vw, 5rem) 3rem;
+  min-height: calc(100svh - 4rem);
+  display: grid;
+  align-content: center;
+  padding-block: 4rem;
 }
-
-.hero-copy { position: relative; z-index: 3; }
-.hero-copy h1 { font-size: var(--step-4); margin-block: 1rem 1.1rem; }
-.hero-copy .lede { font-size: clamp(1.05rem, 0.98rem + 0.5vw, 1.4rem); max-width: 34ch; }
+.hero-copy { position: relative; z-index: 2; }
+.hero-copy > * { max-width: 44%; }
+.hero-copy h1 {
+  font-size: min(6.1vw, 5.7rem, 11svh);
+  margin-block: 1rem 1.25rem;
+  letter-spacing: -.035em;
+  line-height: .98;
+}
+.hero-copy .lede { font-size: clamp(1.05rem, 1.55vw, 1.4rem); text-wrap: balance; }
 .hero-actions { margin-block-start: 1.6rem; }
 .hero-note { margin-block: 1.5rem 0; max-width: none; text-align: center; }
 
 .room {
-  --tvw: min(92vw, 60rem);
-  position: relative;
+  --tvw: calc(var(--intro) * var(--rest) + var(--close) * var(--push));
+  position: absolute;
   width: var(--tvw);
   aspect-ratio: 16 / 9;
-  margin: 3.5rem auto 22%;
-  transform-style: preserve-3d;
+  left: calc(50% + var(--offset) * var(--rest) - var(--pocket) * 3vw);
+  top: calc(50% + var(--drop) * var(--rest) - var(--push) * 7svh);
+  translate: -50% -50%;
+  pointer-events: none;
 }
-
-.wall {
+.room::before, .room::after {
+  content: "";
   position: absolute;
-  inset: -130% -90% -70%;
-  background: radial-gradient(ellipse at 50% 46%, #ffffff 0, #efece8 40%, transparent 70%);
+  inset: -80% -50%;
+  background:
+    radial-gradient(ellipse at 62% 60%, #ff824f99, transparent 48%),
+    radial-gradient(ellipse at 43% 41%, #ffc79399, transparent 50%);
 }
-
-.floor {
-  position: absolute;
-  inset: 133% -80% auto;
-  height: 150%;
-  transform-origin: 50% 0;
-  transform: rotateX(74deg);
-  border-block-start: 1px solid #1b0b0424;
-  background: linear-gradient(#ddd4c8, #ece7e0 55%, transparent 90%);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+.room::after {
+  inset: 110% -6% -35%;
+  background: radial-gradient(ellipse, #60230f47, transparent 68%);
+  opacity: var(--rest);
 }
-.spill {
-  position: absolute;
-  inset: 0 25% 30%;
-  background: radial-gradient(ellipse at 50% 0, #1b0b0426, #1b0b040a 45%, transparent 70%);
-}
-
-.tv { position: absolute; inset: 0; transform-style: preserve-3d; }
-.glow {
-  position: absolute;
-  inset: -24% -18%;
-  filter: blur(46px) saturate(170%);
-  opacity: 0.45;
-}
-.glow img, .panel img {
+.tv {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  z-index: 1;
+  transform: perspective(calc(var(--tvw) * 2))
+    rotateY(calc(var(--rest) * -19deg + var(--pocket) * -9deg))
+    rotateX(calc(var(--rest) * 7deg))
+    rotateZ(calc(var(--rest) * -3deg));
 }
 .panel {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  border-radius: calc(var(--tvw) * 0.008);
-  background: #000;
+  border-radius: calc(var(--tvw) * .016);
+  background: #080809;
   box-shadow:
-    0 0 0 calc(var(--tvw) * 0.006) #060607,
-    0 0 0 calc(var(--tvw) * 0.006 + 1px) #34343a,
-    0 calc(var(--tvw) * 0.05) calc(var(--tvw) * 0.09) calc(var(--tvw) * -0.03) #1b0b0480;
+    0 0 0 calc(var(--tvw) * .008) #101012,
+    0 0 0 calc(var(--tvw) * .01) #77757a,
+    calc(var(--tvw) * .009) 2px 0 calc(var(--tvw) * .01) #292527,
+    0 2vw 4vw -1vw #451b1559;
 }
-.glow img + img, .panel img + img { opacity: 0; }
+.panel img, .sheen { position: absolute; inset: 0; width: 100%; height: 100%; }
+.panel img:nth-child(2) { opacity: var(--details); }
+.panel img:nth-child(3) { opacity: var(--player); }
 .sheen {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(115deg, #ffffff1f 0, transparent 28%, transparent 70%, #ffffff0a);
-  pointer-events: none;
-}
-
-/* A sideboard, wider than the television, on two legs. */
-.console {
-  position: absolute;
-  inset: 111% -4% auto;
-  height: 17%;
-  border-radius: calc(var(--tvw) * 0.006);
-  background:
-    linear-gradient(90deg, transparent 33.2%, #1b0b0426 33.2% 33.5%, transparent 33.5% 66.5%, #1b0b0426 66.5% 66.8%, transparent 66.8%),
-    linear-gradient(#e6d7c2, #d2bfa6 22%, #c3ad92);
-  box-shadow: inset 0 1px 0 #ffffff99, 0 calc(var(--tvw) * 0.03) calc(var(--tvw) * 0.04) calc(var(--tvw) * -0.02) #1b0b0466;
-}
-.console::after {
-  content: "";
-  position: absolute;
-  inset: 100% 7% auto;
-  height: 28%;
-  background: linear-gradient(90deg, #8f7b64 0 1.6%, transparent 1.6% 98.4%, #8f7b64 98.4%);
-}
-.atv {
-  position: absolute;
-  inset: auto auto 100% 14%;
-  width: 7%;
-  aspect-ratio: 3;
-  border-radius: 16% / 42%;
-  background: linear-gradient(#1a1a1d, #020203);
-  box-shadow: inset 0 1px 0 #ffffff30;
-}
-.atv::after {
-  content: "";
-  position: absolute;
-  inset: 55% 12% auto auto;
-  width: 4%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 6px 1px #fff;
+  background: linear-gradient(118deg, #fff2, transparent 35%, transparent 65%, #fff1);
+  opacity: var(--rest);
 }
 .handset {
   position: absolute;
-  inset: auto 2.5% -7% auto;
-  width: 15%;
-  transform: translateZ(130px) rotateY(-16deg) rotateZ(3deg);
+  z-index: 2;
+  width: 24%;
+  right: -6%;
+  bottom: -25%;
+  --show: max(var(--pocket), clamp(0, 1 - var(--push) * 1.65, 1));
+  opacity: var(--show);
+  transform: translateY(calc((1 - var(--show)) * 38%))
+    perspective(calc(var(--tvw) * 1.4)) rotateY(-16deg) rotateZ(6deg);
 }
-
-.beats {
-  list-style: none;
-  margin: 0 auto;
-  padding: 0;
-  display: grid;
-  gap: 1.25rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  color: var(--text-2);
+.handset .phone {
+  background: linear-gradient(125deg, #eee, #686568 15%, #151417 42%, #aaa 80%, #222);
+  box-shadow: -2px 1px 0 #393639, -3px 2px 0 #999, -4px 3px 0 #333,
+    -1vw 1.5vw 2vw #180a0855;
 }
+.handset img { box-shadow: 0 0 0 2px #080808; }
+.beats, .scroll-cue { display: none; }
 .beats b {
   display: block;
   color: var(--text);
@@ -258,69 +228,15 @@ html.home {
   font-size: var(--step-1);
   line-height: 1.1;
 }
-.scroll-cue { display: none; }
 
-/* ---- pinned and scroll-driven, only once the script is running ---------- */
-
-.js .stage { height: 460svh; }
-.js .pin {
-  position: sticky;
-  inset-block-start: 0;
-  height: 100svh;
-  padding: 0;
-  perspective: 1500px;
-  perspective-origin: 50% 45%;
-}
-
-.js .stage {
-  --push:    clamp(0, calc((var(--p) - 0.05) / 0.27), 1);
-  --details: clamp(0, calc((var(--p) - 0.46) / 0.06), 1);
-  --player:  clamp(0, calc((var(--p) - 0.66) / 0.06), 1);
-  --pocket:  clamp(0, calc((var(--p) - 0.82) / 0.12), 1);
-  --rest: calc(1 - var(--push));
-  /* Where the television starts, before the camera walks up to it. */
-  --x0: 0vw; --y0: 23svh; --s0: 0.84; --ry0: -15deg; --rx0: 7deg;
-  /* On a phone the room stays in shot; on a desk the screen takes over. */
-  --sway: -24deg; --lift: 7svh; --keep: 0; --s1: 0.88;
-}
-
-.js .hero-copy {
-  position: absolute;
-  inset: clamp(4.6rem, 11svh, 7.5rem) 0 auto;
-  opacity: calc(1 - var(--p) * 12);
-  transform: translateY(calc(var(--p) * -500px));
-}
-.js .deep .hero-copy { visibility: hidden; }
-
-.js .room {
-  --tvw: min(94vw, 74rem, calc((100svh - 16.5rem) * 1.7778));
-  position: absolute;
-  inset: 50% auto auto 50%;
-  margin: calc(var(--tvw) * -0.28125) 0 0 calc(var(--tvw) * -0.5);
-  transform:
-    translate3d(calc(var(--rest) * var(--x0)), calc(var(--rest) * var(--y0) - var(--push) * var(--lift)), 0)
-    scale(calc(var(--s0) + (var(--s1) - var(--s0)) * var(--push)))
-    rotateY(calc(var(--rest) * var(--ry0) + var(--push) * (var(--p) - 0.6) * var(--sway)))
-    rotateX(calc(var(--rest) * var(--rx0) + var(--push) * (1 - var(--keep)) * 3deg));
-  will-change: transform;
-}
-
-.js .panel img:nth-child(2), .js .glow img:nth-child(2) { opacity: var(--details); }
-.js .panel img:nth-child(3), .js .glow img:nth-child(3) { opacity: var(--player); }
-.js .glow { opacity: calc(0.35 + var(--push) * 0.3); }
-.js .sheen { opacity: var(--rest); }
-.js .console { opacity: calc(1 - var(--push) * var(--keep) * 1.6); }
-.js .floor { opacity: calc(1 - var(--push) * var(--keep) * 1.6); }
-
-.js .handset {
-  opacity: var(--pocket);
-  transform:
-    translateZ(130px)
-    translateY(calc((1 - var(--pocket)) * 60%))
-    rotateY(calc(-34deg + var(--pocket) * 18deg))
-    rotateZ(3deg);
-}
-
+@media (min-height: 540px) {
+  .js .stage { height: 355svh; }
+  .js .pin { position: sticky; top: 4rem; height: calc(100svh - 4rem); padding: 0; }
+  .js .hero-copy {
+    opacity: calc(1 - var(--p) * 8);
+    transform: translateY(calc(var(--p) * -340px));
+  }
+  .js .deep .hero-copy { visibility: hidden; }
 .js .beats {
   position: absolute;
   inset: auto 0 clamp(1.5rem, 5svh, 3.5rem);
@@ -365,23 +281,35 @@ html.home {
 }
 @keyframes cue { 0%, 100% { scale: 1 0.3; } 50% { scale: 1 1; } }
 
+
+}
 @media (max-width: 899px) {
-  .handset { width: 25%; inset: auto 1% -30% auto; }
-  .js .room { --tvw: min(94vw, calc((100svh - 17rem) * 1.7778)); }
-  .hero-copy .btn-quiet { display: none; }
-  .js .beats { inset-block-end: 9svh; }
+  .stage {
+    --offset: -2vw;
+    --intro: min(79vw, 51svh);
+    --drop: 19svh;
+  }
+  .pin { align-content: start; padding-top: 2rem; }
+  .hero-copy { text-align: center; }
+  .hero-copy > * { max-width: 100%; margin-inline: auto; }
+  .hero-copy h1 { font-size: min(11.7vw, 6.8svh); margin-block: .75rem; }
+  .hero-copy .lede { max-width: 34ch; font-size: min(4.3vw, 2.3svh); }
+  .hero-actions { justify-content: center; margin-top: 1rem; }
+  .hero-actions .btn { padding: .8rem 1rem; }
+  .js .hero-copy { margin-top: clamp(1rem, 5svh, 4rem); }
+  .js .beats { bottom: 14svh; }
   .duo { margin-inline: 8% 2%; }
   .duo-phone { inset-inline-start: -4%; width: 30%; }
 }
-@media (max-width: 899px) and (max-height: 700px) {
-  .hero-copy .lede { display: none; }
+@media (max-width: 899px) and (max-height: 720px) {
+  .hero-copy .lede, .scroll-cue span { display: none; }
+  .js .hero-copy { margin-top: 1rem; }
 }
-
-@media (min-width: 900px) {
-  .js .stage { --x0: 21vw; --y0: 3svh; --s0: 0.5; --ry0: -23deg; --rx0: 5deg; --sway: 0deg; --lift: 3svh; --keep: 1; --s1: 1; }
-  .js .hero-copy { inset-block-start: 50%; translate: 0 -50%; }
-  .js .hero-copy > * { max-width: 46%; }
-  .js .hero-copy h1 { font-size: clamp(3.2rem, 1rem + 5.2vw, 6.2rem); }
+@media (max-height: 539px) {
+  .pin { display: block; padding: 2rem 0; }
+  .hero-copy > * { max-width: 100%; text-align: center; }
+  .hero-actions { justify-content: center; }
+  .room { position: relative; inset: auto; translate: none; margin: 3rem auto; width: min(78vw, 28rem); --tvw: min(78vw, 28rem); }
 }
 
 /* ================================================================= setup */
@@ -660,7 +588,7 @@ html.home {
 }
 
 @media print {
-  .wall, .floor, .glow, .handset, .scroll-cue { display: none; }
+  .scroll-cue { display: none; }
 }
 
 /* ============================================= less text, more pictures */

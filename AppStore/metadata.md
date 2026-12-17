@@ -1,6 +1,6 @@
 # App Store metadata — Kanal 1.0
 
-Draft, 2026-12-13. English and Norwegian version text saved for iOS and tvOS. Live links were checked on kanal-site.vercel.app.
+Draft, 2026-12-17. English and Norwegian version text saved for iOS and tvOS. Live links were checked on kanal-site.vercel.app.
 Lengths are checked by `AppStore/check-lengths.py`. The same copy serves the
 iOS and tvOS versions (App Store Connect holds a separate text per platform).
 
@@ -149,7 +149,7 @@ Complete the age rating questionnaire in Connect. Review the content a viewer ca
 
 ## App Privacy
 
-Confirm the declaration in Connect for the release build. Review playlist and guide requests, iCloud, artwork requests, metadata searches via Wikidata and the data practices of included libraries against the privacy policy. No privacy declaration was submitted.
+Confirm the declaration in Connect for the release build. Review playlist and guide requests, iCloud, artwork requests, metadata searches via Wikidata and TheTVDB and the data practices of included libraries against the privacy policy. No privacy declaration was submitted.
 
 ## Export compliance
 
@@ -165,8 +165,7 @@ version page** ("In-App Purchases and Subscriptions") so they go to review
 with the app; otherwise App Review cannot buy them and the paywall shows no
 prices.
 
-Each subscription also needs its own review screenshot (the paywall, on
-iPhone) — take it from `AppStore/review/`.
+Apple processed the updated iPhone review screenshot for all three products.
 
 ---
 

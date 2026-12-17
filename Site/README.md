@@ -23,31 +23,22 @@ terms.html        licence, and where the user's responsibility for sources begin
 copyright.html    why a takedown notice cannot be served on a player
 licenses.html     VLCKit LGPL notice, Wikidata, the TMDB attribution TMDB requires
 404.html
-demo.m3u          App Review's test playlist: public test streams and
-                  Creative Commons films only. Named in AppStore/metadata.md
+demo.m3u          Public test streams and Creative Commons films
+review/demo.m3u   Original demo for App Review with local HLS and MP4 assets
 assets/           styles.css (every page), home.css + home.js (front page only),
                   shots/ (real app captures), icons, the OG image
 vercel.json       redirects (/privacy, /support…), CSP and security headers
 .vercelignore     keeps this README off the site
 ```
 
-## Before it goes live
+## Production
 
-0. **Register the domain and deploy before submitting the app.** App Review
-   opens the privacy URL and loads `/demo.m3u` from it; neither exists until
-   this folder is live. Check both by hand afterwards:
+Use https://kanal-site.vercel.app as the canonical address. Keep the review folder on every deployment. General support uses GitHub Issues. Private questions use the developer email listed on the privacy page.
 
-   ```bash
-   curl -sI https://kanalplayer.com/privacy | head -1
-   curl -s https://kanalplayer.com/demo.m3u | head -1
-   ```
-
-1. **Set the domain.** Every canonical, Open Graph and sitemap URL currently
-   says `kanalplayer.com`. `../Scripts/set-domain.sh YOURDOMAIN` changes them here and in the app
-   (legal texts, Wikimedia user agent, App Store metadata) at once.
-
-2. **Set up the mail addresses** referenced on the site: `hello@`, `privacy@`,
-   `legal@`, `copyright@`. They can all forward to one inbox.
+```bash
+curl -fsSL https://kanal-site.vercel.app/privacy | head
+curl -fsSL https://kanal-site.vercel.app/review/demo.m3u | head
+```
 
 3. **Replace the App Store link.** `#get` currently points at a mailto. When the
    app is approved, point the primary button at the App Store listing and add

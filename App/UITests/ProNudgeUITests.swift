@@ -44,7 +44,7 @@ final class ProNudgeUITests: XCTestCase {
             // seconds (`LiveChannelSession.confirmAfter`) — long enough to
             // tell a broadcast from the provider's ten-second "offline" clip. The
             // wait also has to cover the seconds the stream takes to start.
-            RunLoop.current.run(until: Date().addingTimeInterval(24))
+            RunLoop.current.run(until: Date().addingTimeInterval(36))
             // The controls have hidden themselves by then. A tap on the
             // picture brings them back, as it does for a person.
             if !close.isHittable {
