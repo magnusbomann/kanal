@@ -28,10 +28,10 @@
 
     if (stage) {
       const r = stage.getBoundingClientRect();
-      const span = r.height - vh;
-      const p = span > 0 ? clamp(-r.top / span) : 0;
+      const span = r.height - stage.querySelector(".pin").offsetHeight;
+      const p = span > 0 ? clamp((parseFloat(getComputedStyle(stage.querySelector(".pin")).top) || 0) / span - r.top / span) : 0;
       stage.style.setProperty('--p', p.toFixed(4));
-      stage.classList.toggle('deep', p > 0.085);
+      stage.classList.toggle('deep', p > 0.125);
     }
 
     for (const el of views) {
