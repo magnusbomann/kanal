@@ -54,7 +54,7 @@ ONE FIELD TO SET UP
 Paste the link your provider gave you. M3U, M3U8 or an Xtream login — Kanal works out which one it is, finds the programme guide, and sorts everything into live TV, films and series. There is no settings screen to get wrong afterwards.
 
 SEARCH THAT FORGIVES
-Type a film the way it is called where you live. If your provider listed it under another name, Kanal looks it up and finds it anyway. Search runs on your device, instantly, and would rather say "not found" than send you to the wrong film.
+Search starts in your library. Kanal can send search text or titles to Wikidata to find alternate names and look up descriptions and artwork through TheTVDB.
 
 FILMS THAT ACTUALLY PLAY
 Many providers deliver films in formats the built-in player cannot open. Kanal carries a second playback engine and switches to it on its own, behind the same controls. Subtitles, audio tracks, AirPlay and picture in picture included.
@@ -108,7 +108,7 @@ ETT FELT FOR Å KOMME I GANG
 Lim inn lenken du fikk fra leverandøren. M3U, M3U8 eller Xtream-innlogging – Kanal finner selv ut hva det er, finner programguiden og sorterer alt i direkte-TV, filmer og serier. Det finnes ingen innstillingsskjerm å gjøre feil i etterpå.
 
 SØK SOM TILGIR
-Skriv filmen slik den heter på norsk. Har leverandøren lagt den inn under et annet navn, slår Kanal den opp og finner den likevel. Søket skjer på enheten, med en gang, og sier heller «ikke funnet» enn å sende deg til feil film.
+Søket starter i biblioteket ditt. Kanal kan sende søketekst eller titler til Wikidata for å finne alternative navn og hente beskrivelser og bilder fra TheTVDB.
 
 FILMER SOM FAKTISK SPILLES
 Mange leverandører sender filmer i formater den innebygde spilleren ikke kan åpne. Kanal har en ekstra avspillingsmotor og bytter til den selv, bak de samme knappene. Med undertekster, lydspor, AirPlay og bilde-i-bilde.
@@ -195,7 +195,7 @@ https://kanal-site.vercel.app/review/demo.m3u
 
 The app uses the bundled VLC (LGPLv2.1, listed under Settings › Licences) only to decode Matroska/AVI files that AVFoundation cannot open. No code is downloaded or executed at runtime.
 
-Kanal has no server and collects no data; the privacy policy is at https://kanal-site.vercel.app/privacy.
+Kanal has no server of its own. Metadata lookups go directly to Wikimedia and TheTVDB. Their request logs may include search terms and IP-derived approximate location. See https://kanal-site.vercel.app/privacy.
 ```
 
 Before submitting, walk steps 1–6 yourself on the TestFlight build with
