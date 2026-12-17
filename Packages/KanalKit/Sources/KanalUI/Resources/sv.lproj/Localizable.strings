@@ -51,6 +51,7 @@
 "continue.empty.body" = "Allt du avbryter halvvägs väntar här.";
 "continue.empty.title" = "Inget att fortsätta på";
 "credit.ffmpeg.purpose" = "Paketerar om filmer så att AirPlay kan skicka dem till din tv.";
+"credit.tvdb.purpose" = "Beskrivningar och bilder för filmer och serier";
 "credit.vlc.purpose" = "Spelar filmer och serier i format som Apples egen spelare inte kan öppna, till exempel MKV.";
 "credit.wikidata.purpose" = "Du kan söka efter en film efter det namn du känner till den, oavsett vilket språk din leverantör använde.";
 "detail.cast" = "kasta";
@@ -307,6 +308,7 @@
 "series.playFirst" = "Spela första avsnittet";
 "settings.addPlaylist" = "Lägg till TV-tjänst";
 "settings.credit.tmdb" = "TMDB API används av detta produkt, men det stöds eller certifieras inte av TMDB.";
+"settings.credit.tvdb" = "Beskrivningar och bilder för filmer och serier · TheTVDB.com";
 "settings.credit.wikidata" = "Titelöversättningar kommer från Wikidata, släppt under CC0.";
 "settings.dataQuality.coverage %lld" = "Guiden täcker %lld%% av dina kanaler.";
 "settings.dataQuality.guidePartial" = "TV-guidefilen slutade mitt i.";

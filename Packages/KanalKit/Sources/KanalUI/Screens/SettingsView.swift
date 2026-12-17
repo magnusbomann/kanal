@@ -16,6 +16,9 @@ public struct SettingsView: View {
     @State private var renaming: PlaylistSource?
     @State private var repairing: PlaylistSource?
     @State private var isShowingPro = false
+    /// Whether the upgrade row holds focus. Read from the button itself:
+    /// `\.isFocused` inside the label never turned true in a tvOS list.
+    @FocusState private var isUpgradeFocused: Bool
     /// Whether the code has been given during this visit. Not remembered:
     /// walking out of settings and back in asks again, which is the behaviour
     /// a parent expects from a lock.
@@ -136,8 +139,9 @@ public struct SettingsView: View {
                     // seen — and this is the one place people come to buy.
                     isShowingPro = true
                 } label: {
-                    UpgradeLabel()
+                    UpgradeLabel(isFocused: isUpgradeFocused)
                 }
+                .focused($isUpgradeFocused)
             }
         }
     }
@@ -278,11 +282,11 @@ public struct SettingsView: View {
 
     /// The upgrade row's label.
     ///
-    /// Its own view so it can see whether the row has focus: on Apple TV the
-    /// focused row turns white, and text that stayed white on it left the one
-    /// row that sells the app blank exactly when it was selected.
+    /// On Apple TV the focused row turns white, and text that stayed white on
+    /// it left the one row that sells the app blank exactly when it was
+    /// selected, so the label is told when the row has focus.
     private struct UpgradeLabel: View {
-        @Environment(\.isFocused) private var isFocused
+        var isFocused = false
 
         var body: some View {
             Label {
@@ -487,6 +491,11 @@ public struct SettingsView: View {
             Text(UIStrings.creditWikidata)
                 .font(KanalFont.body(12))
                 .foregroundStyle(KanalColor.tertiaryText)
+            if model.usesTVDB {
+                Text(UIStrings.creditTVDB)
+                    .font(KanalFont.body(12))
+                    .foregroundStyle(KanalColor.tertiaryText)
+            }
             if model.usesArtworkProvider {
                 Text(UIStrings.creditTMDB)
                     .font(KanalFont.body(12))

@@ -1,5 +1,5 @@
 Privacy
-Last updated 23 August 2026
+Last updated 17 December 2026
 
 Kanal has no user accounts, no analytics and no server of its own. This page exists to say exactly what that means rather than to ask you to take it on trust.
 
@@ -23,10 +23,10 @@ Kanal makes network requests only on your behalf, and only to these:
 • Apple's private iCloud services, when device sync is enabled, for the redacted household metadata described above. Kanal has no server of its own.
 • Apple's iCloud Keychain, when enabled for the Apple ID, for the encrypted credential vault.
 • Wikidata (wikidata.org), when a title cannot be identified offline. The request contains a title, never anything identifying you. Wikimedia's privacy policy applies to it.
-• TMDB (themoviedb.org), for cover artwork, where the app is built with a TMDB credential. Again: a title, nothing more.
+• TheTVDB (thetvdb.com) receives the title and media type to find descriptions and artwork for films and series. Your playlist address and provider credentials are not part of the lookup.
 • Another one of your own devices, when you hand a playlist from your iPhone to your Apple TV. That exchange happens on your local network and is encrypted; it does not travel over the internet.
 
-Kanal contains no advertising, no third-party SDKs and no tracking of any kind.
+Kanal contains no advertising or tracking.
 
 This website
 
@@ -46,4 +46,4 @@ If this ever changes — if Kanal gains an optional feature that needs a server,
 
 Contact
 
-privacy@kanalplayer.com
+magnuskristofferbomann@gmail.com

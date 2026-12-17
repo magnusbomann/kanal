@@ -51,6 +51,7 @@
 "continue.empty.body" = "Kaikki kesken jättämäsi odottaa täällä.";
 "continue.empty.title" = "Ei mitään jatkettavaa";
 "credit.ffmpeg.purpose" = "Pakkaa elokuvat uudelleen, jotta AirPlay voi lähettää ne televisioosi.";
+"credit.tvdb.purpose" = "Elokuvien ja sarjojen kuvaukset ja kuvat";
 "credit.vlc.purpose" = "Pelaa elokuvaa ja sarjaformaatteja Applen oma pelaaja ei voi avata, kuten MKV.";
 "credit.wikidata.purpose" = "Sen avulla voit etsiä elokuvan nimellä tiedät sen, mitä kieltä palveluntarjoaja käyttää.";
 "detail.cast" = "valu";
@@ -307,6 +308,7 @@
 "series.playFirst" = "Soita ensimmäinen jakso";
 "settings.addPlaylist" = "Lisää TV-palvelu";
 "settings.credit.tmdb" = "Tämä tuote käyttää TMDB API mutta ei ole vahvistanut tai sertifioitu TMDB.";
+"settings.credit.tvdb" = "Elokuvien ja sarjojen kuvaukset ja kuvat · TheTVDB.com";
 "settings.credit.wikidata" = "Otsikko käännökset tulevat Wikidata, julkaistu CC0.";
 "settings.dataQuality.coverage %lld" = "Opas kattaa %lld%% kanavistasi";
 "settings.dataQuality.guidePartial" = "TV-opastiedosto pysähtyi osittain";

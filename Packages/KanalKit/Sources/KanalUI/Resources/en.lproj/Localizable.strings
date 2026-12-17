@@ -51,6 +51,7 @@
 "continue.empty.body" = "Anything you stop part-way through waits here.";
 "continue.empty.title" = "Nothing to continue";
 "credit.ffmpeg.purpose" = "Repackages films so AirPlay can send them to your TV.";
+"credit.tvdb.purpose" = "Film and series descriptions and artwork";
 "credit.vlc.purpose" = "Plays the film and series formats Apple's own player cannot open, such as MKV.";
 "credit.wikidata.purpose" = "Lets you search for a film by the name you know it by, whatever language your provider used.";
 "detail.cast" = "Cast";
@@ -307,6 +308,7 @@
 "series.playFirst" = "Play first episode";
 "settings.addPlaylist" = "Add TV service";
 "settings.credit.tmdb" = "This product uses the TMDB API but is not endorsed or certified by TMDB.";
+"settings.credit.tvdb" = "Film and series descriptions and artwork · TheTVDB.com";
 "settings.credit.wikidata" = "Title translations come from Wikidata, released under CC0.";
 "settings.dataQuality.coverage %lld" = "The guide covers %lld%% of your channels";
 "settings.dataQuality.guidePartial" = "The TV guide file stopped part-way through";

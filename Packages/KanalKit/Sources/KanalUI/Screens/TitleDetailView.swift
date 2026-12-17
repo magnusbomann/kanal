@@ -46,7 +46,7 @@ public struct TitleDetailView: View {
         }
         .background(KanalColor.background)
         .task(id: item.id) {
-            details = await model.metadata.details(for: item)
+            details = await model.metadata.details(for: item, group: seriesGroup)
             isLoading = false
         }
         .task(id: seriesGroup?.id) {
@@ -77,6 +77,7 @@ public struct TitleDetailView: View {
                     heading
                     actions
                     if let overview { about(overview) }
+                    TVDBLinks(details: details)
                     if let cast = details?.cast, !cast.isEmpty { castRow(cast) }
                     if let group = seriesGroup { episodeSection(group) }
                     if isLoading == false && details == nil { noInformation }
@@ -132,6 +133,7 @@ public struct TitleDetailView: View {
                 }
 
                 VStack(alignment: .leading, spacing: KanalMetrics.xl) {
+                    TVDBLinks(details: details)
                     if let cast = details?.cast, !cast.isEmpty { castRow(cast) }
                     if let group = seriesGroup { episodeSection(group) }
                     if isLoading == false && details == nil { noInformation }

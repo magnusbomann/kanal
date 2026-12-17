@@ -1,5 +1,6 @@
 import AVFoundation
 import AVKit
+import CoreMedia
 import Foundation
 import KanalCore
 import Observation
@@ -260,6 +261,15 @@ public final class SystemPlaybackController: PlaybackControlling {
         let playerItem = AVPlayerItem(asset: asset)
         // Live streams should join at the edge, not at the start of the buffer.
         playerItem.automaticallyPreservesTimeOffsetFromLive = kind == .liveTV
+        #if os(tvOS)
+        // Subtitles at the system's default size cover a good part of the
+        // picture on a living-room television. Three quarters of it matches
+        // what the big streaming apps draw. Applies to text subtitles (WebVTT,
+        // tx3g); a size forced in the viewer's own caption settings still wins.
+        playerItem.textStyleRules = AVTextStyleRule.textStyleRules(fromPropertyList: [[
+            kCMTextMarkupAttribute_RelativeFontSize as String: 75,
+        ]])
+        #endif
 
         observe(playerItem, url: url)
         // Opening is waiting, and the controls should say so. The observer

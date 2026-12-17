@@ -74,6 +74,8 @@ public final class AppModel {
     public private(set) var libraryUpdates = LibraryUpdates()
     /// Whether an artwork provider is configured — drives required attribution.
     public private(set) var usesArtworkProvider = false
+    /// Whether TheTVDB is configured — drives attribution in Settings.
+    public private(set) var usesTVDB = false
     /// Whether national board ratings can be fetched at all. Without a key the
     /// app still works — a grown-up's approvals carry the load — but the
     /// profile editor says so rather than leaving a parent wondering why
@@ -180,7 +182,11 @@ public final class AppModel {
         // Wikidata is always available and needs no key. A TMDB key, if the
         // app was built with one, only adds artwork on top.
         let tmdbKey = Bundle.main.object(forInfoDictionaryKey: "TMDBAPIKey") as? String
-        self.metadata = metadata ?? MetadataService(tmdbAPIKey: tmdbKey, storage: storage)
+        self.metadata = metadata ?? MetadataService(
+            tmdbAPIKey: tmdbKey,
+            tvdbAPIKey: Bundle.main.object(forInfoDictionaryKey: "TVDBAPIKey") as? String,
+            storage: storage
+        )
         self.discovery = DiscoveryService(apiKey: tmdbKey, storage: storage)
         self.ratingService = RatingService(tmdbAPIKey: tmdbKey, storage: storage)
     }
@@ -214,6 +220,7 @@ public final class AppModel {
         observeHouseholdChanges()
         await metadata.loadCaches()
         usesArtworkProvider = await metadata.hasArtworkProvider
+        usesTVDB = await metadata.hasTVDB
         hasCompletedIntro = await storage.load(Bool.self, from: Self.introFile) ?? false
 
         await ratingService.load()

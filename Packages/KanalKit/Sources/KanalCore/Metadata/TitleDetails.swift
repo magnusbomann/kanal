@@ -53,7 +53,12 @@ public struct TitleDetails: Codable, Sendable, Hashable, Identifiable {
         self.cast = cast
     }
 
-    public var posterURL: URL? { TMDBImage.url(posterPath, width: 500) }
+    public internal(set) var fromTVDB: Bool?
+    var tvdbPoster: String?
+    public var posterURL: URL? {
+        if let tvdbPoster, let url = URL(string: tvdbPoster), url.scheme == "https" { return url }
+        return TMDBImage.url(posterPath, width: 500)
+    }
     public var backdropURL: URL? { TMDBImage.url(backdropPath, width: 1280) }
 
     /// Whether there is enough here to be worth a screen of its own.

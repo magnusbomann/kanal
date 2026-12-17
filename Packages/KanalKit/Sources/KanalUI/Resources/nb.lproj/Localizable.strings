@@ -51,6 +51,7 @@
 "continue.empty.body" = "Alt du stopper midtveis i, venter her.";
 "continue.empty.title" = "Ingenting å fortsette på";
 "credit.ffmpeg.purpose" = "Pakker om filmer slik at AirPlay kan sende dem til TV-en.";
+"credit.tvdb.purpose" = "Beskrivelser og bilder til filmer og serier";
 "credit.vlc.purpose" = "Spiller av film- og serieformatene Apples egen spiller ikke kan åpne, som MKV.";
 "credit.wikidata.purpose" = "Lar deg søke etter en film med navnet du kjenner den som, uansett hvilket språk leverandøren brukte.";
 "detail.cast" = "Medvirkende";
@@ -307,6 +308,7 @@
 "series.playFirst" = "Spill første episode";
 "settings.addPlaylist" = "Legg til TV-tjeneste";
 "settings.credit.tmdb" = "Dette produktet bruker TMDB-API-et, men er ikke godkjent eller sertifisert av TMDB.";
+"settings.credit.tvdb" = "Beskrivelser og bilder til filmer og serier · TheTVDB.com";
 "settings.credit.wikidata" = "Titteloversettelser kommer fra Wikidata, utgitt under CC0.";
 "settings.dataQuality.coverage %lld" = "Guiden dekker %lld %% av kanalene dine";
 "settings.dataQuality.guidePartial" = "TV-guide-fila stoppet midtveis";

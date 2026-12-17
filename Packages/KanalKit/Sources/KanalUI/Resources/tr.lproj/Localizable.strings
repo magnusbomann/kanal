@@ -51,6 +51,7 @@
 "continue.empty.body" = "Yarıda bıraktığınız her şey burada bekler.";
 "continue.empty.title" = "Devam edilecek bir şey yok";
 "credit.ffmpeg.purpose" = "Filmleri AirPlay'in televizyonunuza gönderebileceği şekilde yeniden paketler.";
+"credit.tvdb.purpose" = "Film ve dizi açıklamaları ve görselleri";
 "credit.vlc.purpose" = "MKV gibi Apple'ın kendi oynatıcısı açamadığı film ve dizi formatlarını oynatır.";
 "credit.wikidata.purpose" = "Size sağlayıcınızın kullandığı dilde ne kadar biliniyorsa bilin, bir filmin adını kullanarak arama yapmanızı sağlar.";
 "detail.cast" = "döküm";
@@ -307,6 +308,7 @@
 "series.playFirst" = "İlk bölümü oynat";
 "settings.addPlaylist" = "TV hizmeti ekle";
 "settings.credit.tmdb" = "Bu ürün TMDB API'sini kullanır ancak TMDB tarafından onaylanmamış veya sertifikalandırılmamıştır.";
+"settings.credit.tvdb" = "Film ve dizi açıklamaları ve görselleri · TheTVDB.com";
 "settings.credit.wikidata" = "Başlık çevirileri CC0 kapsamında yayınlanan Wikidata'dan gelir.";
 "settings.dataQuality.coverage %lld" = "Rehber, kanallarınızın %lld%% kadarını kapsıyor";
 "settings.dataQuality.guidePartial" = "TV rehberi dosyası yarısında durdu";

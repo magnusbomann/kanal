@@ -877,6 +877,7 @@ public struct SeriesDetailView: View {
     @Environment(Navigator.self) private var navigator
 
     public let seriesID: String
+    @State private var details: TitleDetails?
     @State private var selectedSeason: Int?
 
     public init(seriesID: String) {
@@ -896,6 +897,11 @@ public struct SeriesDetailView: View {
             }
         }
         .background(KanalColor.background)
+        .task(id: seriesID) {
+            details = nil
+            guard let group, let first = group.episodes.first else { return }
+            details = await model.metadata.details(for: first, group: group)
+        }
     }
 
     private var group: SeriesGroup? {
@@ -936,6 +942,18 @@ public struct SeriesDetailView: View {
                     Spacer(minLength: 0)
                 }
                 .padding(.horizontal, KanalMetrics.lg)
+
+                if let details {
+                    VStack(alignment: .leading, spacing: KanalMetrics.sm) {
+                        if let overview = details.overview {
+                            Text(overview)
+                                .foregroundStyle(KanalColor.secondaryText)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        TVDBLinks(details: details)
+                    }
+                    .padding(.horizontal, KanalMetrics.lg)
+                }
 
                 CategoryStrip(
                     names: seasonNumbers(group).map { String(UIStrings.seasonNumber($0)) },

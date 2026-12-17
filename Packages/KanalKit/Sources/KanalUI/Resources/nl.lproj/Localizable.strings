@@ -51,6 +51,7 @@
 "continue.empty.body" = "Alles wat je halverwege stopt, wacht hier.";
 "continue.empty.title" = "Niets om verder te kijken";
 "credit.ffmpeg.purpose" = "Verpakt films opnieuw zodat AirPlay ze naar je tv kan sturen.";
+"credit.tvdb.purpose" = "Beschrijvingen en afbeeldingen van films en series";
 "credit.vlc.purpose" = "Speelt de film- en serieformaten af die de eigen speler van Apple niet kan openen, zoals MKV.";
 "credit.wikidata.purpose" = "Laat je een film zoeken op de naam die je ervan kent, ongeacht de taal die je provider heeft gebruikt.";
 "detail.cast" = "gegoten";
@@ -307,6 +308,7 @@
 "series.playFirst" = "Speel eerste aflevering";
 "settings.addPlaylist" = "TV-service toevoegen";
 "settings.credit.tmdb" = "Dit product gebruikt de TMDB API, maar wordt niet onderschreven of gecertificeerd door TMDB.";
+"settings.credit.tvdb" = "Beschrijvingen en afbeeldingen van films en series · TheTVDB.com";
 "settings.credit.wikidata" = "Titelvertalingen komen van Wikidata, vrijgegeven onder CC0.";
 "settings.dataQuality.coverage %lld" = "De gids behandelt %lld%% van uw kanalen";
 "settings.dataQuality.guidePartial" = "De tv-gids-bestand stopte halverwege";

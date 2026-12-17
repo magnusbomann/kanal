@@ -51,6 +51,7 @@
 "continue.empty.body" = "Tutto ciò che interrompi a metà ti aspetta qui.";
 "continue.empty.title" = "Niente da riprendere";
 "credit.ffmpeg.purpose" = "Riconfeziona i film in modo che AirPlay possa inviarli al televisore.";
+"credit.tvdb.purpose" = "Descrizioni e immagini di film e serie";
 "credit.vlc.purpose" = "Riproduce i formati di film e serie che il lettore di Apple stesso non può aprire, come MKV.";
 "credit.wikidata.purpose" = "Ti permette di cercare un film dal nome che lo conosci, indipendentemente dalla lingua utilizzata dal tuo provider.";
 "detail.cast" = "cast";
@@ -307,6 +308,7 @@
 "series.playFirst" = "Riproduci il primo episodio";
 "settings.addPlaylist" = "Aggiungi servizio TV";
 "settings.credit.tmdb" = "Questo prodotto utilizza l'API TMDB ma non è approvato o certificato da TMDB.";
+"settings.credit.tvdb" = "Descrizioni e immagini di film e serie · TheTVDB.com";
 "settings.credit.wikidata" = "Le traduzioni dei titoli provengono da Wikidata, rilasciato con licenza CC0.";
 "settings.dataQuality.coverage %lld" = "La guida copre %lld%% dei tuoi canali";
 "settings.dataQuality.guidePartial" = "Il file della guida TV si è fermato a metà strada";

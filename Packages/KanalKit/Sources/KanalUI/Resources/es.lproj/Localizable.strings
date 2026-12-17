@@ -51,6 +51,7 @@
 "continue.empty.body" = "Todo lo que dejes a medias te espera aquí.";
 "continue.empty.title" = "Nada que continuar";
 "credit.ffmpeg.purpose" = "Reempaqueta las películas para que AirPlay pueda enviarlas a tu televisor.";
+"credit.tvdb.purpose" = "Descripciones e imágenes de películas y series";
 "credit.vlc.purpose" = "Reproduce formatos de películas y series que el reproductor propio de Apple no puede abrir, como por ejemplo MKV.";
 "credit.wikidata.purpose" = "Le permite buscar una película por el nombre que conoce, independientemente del idioma que utilice su proveedor.";
 "detail.cast" = "Elenco";
@@ -307,6 +308,7 @@
 "series.playFirst" = "Reproducir el primer episodio";
 "settings.addPlaylist" = "Agregar servicio de televisión";
 "settings.credit.tmdb" = "Este producto utiliza la API TMDB pero no está respaldado ni certificado por TMDB.";
+"settings.credit.tvdb" = "Descripciones e imágenes de películas y series · TheTVDB.com";
 "settings.credit.wikidata" = "Las traducciones de los títulos provienen de Wikidata, publicadas bajo CC0.";
 "settings.dataQuality.coverage %lld" = "La guía cubre %lld %% de tus canales.";
 "settings.dataQuality.guidePartial" = "El archivo de la guía de televisión se detuvo a mitad de camino.";

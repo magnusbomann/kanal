@@ -43,6 +43,22 @@ enum VLCPlayback {
         )
     }
 
+    /// The libvlc instance every film shares.
+    ///
+    /// Its own rather than `VLCLibrary.shared()`, because subtitle size is a
+    /// library option and cannot be set on a film. At VLC's default, measured
+    /// on a 1080p film in the Apple TV simulator, a two-line subtitle wrapped
+    /// onto three and covered nearly half the picture. A twentieth of the
+    /// height per line puts it level with the system player's subtitles and
+    /// with what the big streaming apps draw. Phones keep the default.
+    @MainActor static let engineLibrary: VLCLibrary = {
+        #if os(tvOS)
+        VLCLibrary(options: ["--freetype-rel-fontsize=20"])
+        #else
+        VLCLibrary.shared()
+        #endif
+    }()
+
     /// Lets libvlc say what it is doing.
     ///
     /// The engine's own account is the only place a decoder or video-output
@@ -58,7 +74,7 @@ enum VLCPlayback {
         hasEnabledLogging = true
         let logger = VLCConsoleLogger()
         logger.level = .debug
-        VLCLibrary.shared().loggers = [logger]
+        engineLibrary.loggers = [logger]
     }
     #else
     @MainActor
@@ -147,7 +163,7 @@ final class VLCPlaybackController: PlaybackControlling {
     private(set) var selectedSubtitleTrackID: PlaybackTrack.ID?
 
     private let request: AlternativePlayerRequest
-    @ObservationIgnored private let player = VLCMediaPlayer()
+    @ObservationIgnored private let player = VLCMediaPlayer(library: VLCPlayback.engineLibrary)
     @ObservationIgnored private var proxy: PlayerDelegateProxy?
     private var hasSeekedToStart = false
     private var hasLoadedTracks = false

@@ -47,8 +47,8 @@ final class ProNudgeUITests: XCTestCase {
             RunLoop.current.run(until: Date().addingTimeInterval(24))
             // The controls have hidden themselves by then. A tap on the
             // picture brings them back, as it does for a person.
-            if !close.exists {
-                app.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.45)).tap()
+            if !close.isHittable {
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
                 XCTAssertTrue(close.waitForExistence(timeout: 5), "the controls did not come back")
             }
             close.tap()
@@ -79,8 +79,8 @@ final class ProNudgeUITests: XCTestCase {
 
         close.coordinate(withNormalizedOffset: CGVector(dx: 0.12, dy: 0.5)).tap()
 
-        XCTAssertFalse(
-            close.waitForExistence(timeout: 5),
+        XCTAssertTrue(
+            close.waitForNonExistence(timeout: 5),
             "the failure panel remained after tapping inside the close capsule"
         )
         XCTAssertFalse(app.buttons["player.close"].exists, "the player remained presented")

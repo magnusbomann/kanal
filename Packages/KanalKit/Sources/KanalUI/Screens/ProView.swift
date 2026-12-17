@@ -432,7 +432,8 @@ private struct PlanRow: View {
                 .padding(.horizontal, 8)
                 .padding(.vertical, 3)
                 .background(KanalColor.accentSolid.opacity(0.18), in: Capsule())
-        } else if let trial = offer.trial {
+        }
+        if let trial = offer.trial {
             Text(UIStrings.proTrial(trial))
                 .font(KanalFont.caption())
                 .foregroundStyle(KanalColor.secondaryText)

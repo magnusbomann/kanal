@@ -23,6 +23,7 @@ public actor MetadataService {
     private var providers: [MetadataProvider]
     /// Kept alongside the providers because detail requests are a different
     /// shape: one title at a time, only once someone has shown interest.
+    private let tvdb: TVDBClient?
     private var detailClient: TMDBClient?
     private let storage: KanalStorage
     private let cacheScope: String
@@ -56,11 +57,15 @@ public actor MetadataService {
     ///   search works identically without it.
     public init(
         tmdbAPIKey: String? = nil,
-        language: String = PreferredLanguages.primaryTag(),
+        tvdbAPIKey: String? = nil,
+        language: String = Bundle.main.preferredLocalizations.first ?? "en",
         storage: KanalStorage = .shared,
         providers: [MetadataProvider]? = nil
     ) {
         self.storage = storage
+        tvdb = tvdbAPIKey.flatMap { key in
+            key.isEmpty || key.hasPrefix("$(") ? nil : TVDBClient(key: key, tag: language)
+        }
         // Scoped by the tag TMDB is actually asked in, which also sets aside
         // what was cached while Norwegian was being asked for as "nb".
         self.cacheScope = PreferredLanguages.tmdbTag(language)
@@ -94,6 +99,7 @@ public actor MetadataService {
         self.providers = providers
     }
     public var hasArtworkProvider: Bool { providers.contains { $0.providesArtwork } }
+    public var hasTVDB: Bool { tvdb != nil }
 
     public func loadCaches() async {
         resolutions = await storage.load([String: Resolution].self, from: resolutionsFile) ?? [:]
@@ -158,13 +164,17 @@ public actor MetadataService {
     // MARK: - Detail screen
 
     /// Whether a detail screen has anything to show at all.
-    public var canShowDetails: Bool { detailClient != nil }
+    public var canShowDetails: Bool { tvdb != nil || detailClient != nil }
 
     /// Everything about one library entry, for the screen shown before playing.
     ///
     /// Two steps: work out which film or show this is, then fetch its record.
     /// Both halves are cached, so opening the same title twice costs nothing.
-    public func details(for item: MediaItem) async -> TitleDetails? {
+    public func details(for item: MediaItem, group: SeriesGroup? = nil) async -> TitleDetails? {
+        if item.kind != .liveTV, let result = await tvdb?.details(
+            title: group?.name ?? item.seriesName ?? item.title,
+            year: group?.year ?? item.year, series: item.kind == .series
+        ) { return result }
         guard let client = detailClient, item.kind != .liveTV else { return nil }
         guard let identified = await metadata(for: item),
               let tmdbID = Self.tmdbID(from: identified.id)

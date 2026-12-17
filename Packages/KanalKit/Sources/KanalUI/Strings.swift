@@ -675,6 +675,9 @@ public enum UIStrings {
     public static let creditWikidataPurpose = text(
         "credit.wikidata.purpose", "What Wikidata does inside Kanal"
     )
+    public static let creditTVDBPurpose = text(
+        "credit.tvdb.purpose", "What TheTVDB does inside Kanal"
+    )
 
     // MARK: - Credits
 
@@ -684,6 +687,9 @@ public enum UIStrings {
     public static let creditTMDB = text(
         "settings.credit.tmdb",
         "Attribution required by TMDB's terms of use. The wording is theirs — translate it, but do not reword it."
+    )
+    public static let creditTVDB = text(
+        "settings.credit.tvdb", "Attribution for TheTVDB when configured"
     )
     public static let creditWikidata = text(
         "settings.credit.wikidata", "Credit for Wikidata, whose data is CC0 and needs none"

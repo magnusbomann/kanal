@@ -51,6 +51,7 @@
 "continue.empty.body" = "كل ما توقفه في منتصفه ينتظرك هنا.";
 "continue.empty.title" = "لا شيء لمتابعته";
 "credit.ffmpeg.purpose" = "يعيد تغليف الأفلام بصيغة يستطيع AirPlay إرسالها إلى التلفاز.";
+"credit.tvdb.purpose" = "أوصاف وصور الأفلام والمسلسلات";
 "credit.vlc.purpose" = "يعزف الفيلم و أشكال السلسلات لا يمكن للاعب آبل أن يفتح مثل MKV.";
 "credit.wikidata.purpose" = "دعك من البحث عن فيلم بالاسم الذي تعرفه به مهما كانت اللغة التي استخدمها مقدمك";
 "detail.cast" = "Cast";
@@ -307,6 +308,7 @@
 "series.playFirst" = "الحلقة الأولى";
 "settings.addPlaylist" = "خدمات التلفزيون";
 "settings.credit.tmdb" = "This product uses the TMDB API but is not endorsed or certification by TMDB.";
+"settings.credit.tvdb" = "أوصاف وصور الأفلام والمسلسلات · TheTVDB.com";
 "settings.credit.wikidata" = "وتأتي ترجمة العنوان من ويكيداتا، التي أُفرج عنها بموجب القانون الجنائي.";
 "settings.dataQuality.coverage %lld" = "يغطي الدليل %lld%% من قنواتك";
 "settings.dataQuality.guidePartial" = "ملف الدليل التليفزيوني توقف";

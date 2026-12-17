@@ -71,6 +71,12 @@ public struct LicensesView: View {
                 license: "CC0 1.0",
                 sourceURL: URL(string: "https://www.wikidata.org")
             ),
+            Component(
+                name: "TheTVDB",
+                purpose: UIStrings.creditTVDBPurpose,
+                license: "TheTVDB API",
+                sourceURL: URL(string: "https://thetvdb.com")
+            ),
         ]
     }
 }
